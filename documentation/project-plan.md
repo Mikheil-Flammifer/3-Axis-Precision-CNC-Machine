@@ -16,7 +16,7 @@ Do this every time you finish a step, not at the end of the project.
 
 | What | Folder |
 | --- | --- |
-| Fusion archive (`.f3z`) and `.step` of one subsystem | `mechanical/CAD/components/<base-frame, x-axis, y-axis, z-axis>/` |
+| `.step` model and preview picture of one subsystem | `mechanical/CAD/components/<base-frame, x-axis, y-axis, z-axis>/` |
 | New subsystems (gantry plates, motor plates) | `mechanical/CAD/components/<new-folder>/` |
 | Full machine model | `mechanical/CAD/master-assembly/` |
 | 2D drawings for manufacturing (`.pdf`, `.dxf`) | `mechanical/drawings/` (new) |
@@ -30,7 +30,7 @@ Do this every time you finish a step, not at the end of the project.
 ### Rules
 
 1. **One step, one upload.** Upload when a step is finished, with a message that says what changed, for example `Add gantry plates CAD (8 mm, left and right)`.
-2. **Always upload both formats.** `.f3z` to keep editing in Fusion, `.step` so anyone can open it.
+2. **Upload STEP only.** `.step` opens in any CAD program. Fusion archives (`.f3z`) are kept on your own computer, not in the repository.
 3. **File names:** no spaces, name what the part really is, for example `SFU1204_MGN12_construction_Y_axis.step`.
 4. **Replace, do not duplicate.** A new version overwrites the old file with the same name. Git keeps the history, so never add `_v2`, `_final`, `_new`.
 5. **File size:** GitHub rejects files over 100 MB. Current CAD files are 3–19 MB, which is fine. If one grows past 50 MB, export the subsystem separately.
@@ -41,7 +41,7 @@ Do this every time you finish a step, not at the end of the project.
 ### Housekeeping to do first
 
 - [ ] Write `README.md` (it is empty): one paragraph on the machine, one picture, the targets, the folder map above, current status.
-- [ ] Upload the real master assembly — `CNC-master-assembly.f3z` is currently an empty file.
+- [ ] Upload the master assembly as `.step` to `mechanical/CAD/master-assembly/`.
 - [ ] Delete the duplicate empty `documentation/system-architecture.md` (keep the one in `documentation/architecture/`).
 
 ---
@@ -64,7 +64,7 @@ Do this every time you finish a step, not at the end of the project.
 - [ ] **Bed / spoilboard.** Size, material, how it is fixed.
 - [ ] **Limit switch mounts and cable chain routes** for all axes.
 - [ ] **Checks in the master assembly:** full travel on every axis without collision, spindle reaches the whole bed, all bolts can be reached with a tool.
-- [ ] Export each subsystem as `.f3z` + `.step` and the master assembly, then upload.
+- [ ] Export each subsystem and the master assembly as `.step`, then upload.
 
 **Done when:** the master assembly contains no placeholder parts.
 
