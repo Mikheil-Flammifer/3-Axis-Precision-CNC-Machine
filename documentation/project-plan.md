@@ -20,8 +20,9 @@ Replace existing filenames, keeping Git history. Publish STEP plus PNG, not `.f3
 ## 2. Mechanical CAD design
 
 - [x] Publish proposed base, X, Y, Z and full-machine STEP models and previews.
-- [x] Publish Rev C Y angles, Rev A Y gantry plates and Rev B X bridge PDFs.
-- [ ] Resolve Y ball-nut bracket/fasteners, X strip fixing/overhang, four motor mounts and Z support/adapter/nut holder.
+- [x] Publish Rev C Y angles, Rev B Y gantry plates and Rev B X bridge PDFs.
+- [x] Publish proposed sheets for the Y ball-nut bracket, X carriage plate, Z adapter plate, Z carriage plate and T8 nut holder.
+- [ ] Dry-fit those proposals and update CAD to match; resolve X strip fixing/overhang, four motor mounts and Z screw end support.
 - [ ] Reconcile drawing-only features with CAD; assign actual rail/block/plate quantities in BOM.
 - [ ] Verify real spindle/clamp, feet, bed, couplings, cable routes and switch locations.
 - [ ] Check travel extremes/intermediate positions, cutter coverage and fastener access.

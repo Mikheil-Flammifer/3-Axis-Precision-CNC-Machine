@@ -12,7 +12,8 @@
 | Y end brackets | Rev C plain 50 × 25 × 8 angle, 80 long, outward short leg, small screw relief | Easier fabrication and visibly simple L shape; supersedes old notched geometry; holes provisional |
 | Y support fastening | Ø5.5 clearance with M5 bolts/nuts; low-profile beam-end heads | Corrects previous tapped-M6 proposal and bolt-head obstruction; actual hardware must be checked |
 | X mounting bridge | Retain proposed front bridge and two rail strips in current layout | DSG12H/support widths do not directly fit the channel; no-bridge X layout was discussed but not adopted |
-| Y-to-X plates | Two profiled 8-thick plates; Rev A sheet | Current joining concept; upright D holes and nut-bracket attachment not fully reconciled in CAD |
+| Y-to-X plates | Two profiled 8-thick plates; Rev B sheet | Current joining concept; upright D holes, enlarged window and bracket holes E not yet reconciled in CAD |
+| Y ball-nut bracket | Nut plate through the gantry-plate window, held by an outside angle; Rev A sheet | Flat in-model bracket had no workable fixing or tool access; proposal only until dry-fitted |
 | Spindle clamp | Use the already-owned clamp | Not a missing purchase; real dimensions still needed |
 | CAD storage | STEP plus PNG previews; editable Fusion archives stay local | Portable repository models; no `.f3z` files |
 | Full assembly | Use current `mechanical/CAD/assembly/` design | First generated full assembly was rejected and must not be reused as an accepted baseline |
@@ -23,7 +24,7 @@
 | ID | Open item | Required evidence before closing |
 |---|---|---|
 | O-01 | Actual parts differ from catalogue geometry | Dated measurements/photos and corrected patterns |
-| O-02 | Y custom ball-nut bracket and plate fixing | Full nut envelope, fasteners, tool access and dry-fit; no catalogue part trimming to fake a fit |
+| O-02 | Y custom ball-nut bracket and plate fixing | Proposal drawn (bracket sheet Rev A, gantry plate Rev B). Still needs the real nut pattern, CAD update and dry-fit; no catalogue part trimming to fake a fit |
 | O-03 | X rail strips | Resolve 2 top/bottom overhang, partial B-head coverage, strip holes and parallel height |
 | O-04 | Model/drawing differences | Add verified Y upright holes; reconcile X tapped/countersunk features and all attachments |
 | O-05 | Four motor mounts | Use or adapt owned mounts with verified shaft heights, screws and couplings |

@@ -36,17 +36,46 @@ PNG previews sit beside the STEP files. The full preview has no bracket close-up
 - Expected support-hole spacing 46; confirm before drilling. Check the real angle's inner radius and the limited bolt-head clearance. Print-check bar: 80.
 - Supersedes the earlier notched bracket and Rev B drawing. Support holes are M5 clearance, **not tapped M6**.
 
-### Y-to-X gantry plates — Rev A
+### Y-to-X gantry plates — Rev B
 
 [`y_gantry_plate_sheet.pdf`](../mechanical/drawings/y_gantry_plate_sheet.pdf), three pages.
 
 - Make two identical **275 × 213 × 8 aluminium** plates with the profiled outline.
 - Outline vertices from outer-face bottom-left datum O: (0,0), (150,0), (150,88), (275,88), (275,213), (225,213), (0,113).
 - Group A: sixteen Ø3.4 M3 clearance holes; columns 22/42/108/128, rows 8/28/68/88, for four MGN12H blocks.
-- Window: 11.5 × 33; corners (58.5,31.5) and (70,64.5).
-- Group D: six proposed Ø5.5 upright holes; columns 245/265, rows 105/150/195. Button-head M5 bolts enter from the inner face. **These holes are proposed in the PDF, not included in the model at the time the sheet was issued.** Reconcile CAD before release.
-- Ball-nut-bracket fixing holes are intentionally absent: final bracket and fasteners are unresolved.
+- Window W: **25 × 37**; corners (53.5,29.5) and (78.5,66.5). Enlarged from 11.5 × 33 in Rev A so the nut flange, its screw heads and the nut plate pass through.
+- Group E (new in Rev B): two Ø4.2 tap-drill holes then M5 threads at (95,38) and (95,58) for the ball-nut bracket angle on the outer face. M5 × 12 bolts must not protrude from the inner face.
+- Group D: six proposed Ø5.5 upright holes; columns 245/265, rows 105/150/195. Button-head M5 bolts enter from the inner face.
+- **W (Rev B size), E and D are drawing-only features: the STEP still shows the Rev A window and no E or D holes.** Reconcile CAD before release.
 - Print-check bar: 100; join the two actual-size template pages at J–J.
+
+### Y ball-nut bracket — Rev A
+
+[`y_ball_nut_bracket_sheet.pdf`](../mechanical/drawings/y_ball_nut_bracket_sheet.pdf), two pages. Proposed answer to open issue O-02; not yet in CAD and not dry-fitted.
+
+- Two parts per side, two sets. **Nut plate 70 × 36 × 8 aluminium**; **angle 30 × 30 × 4 aluminium, 32 long**.
+- Reason for the shape: the screw axis is only 11.5 from the gantry plate inner face, so the nut flange passes through the plate. The flat bracket in the STEP has no workable fixing or tool access. The nut plate passes through window W and is held on the outer face by the angle, where all bolts are reachable.
+- Nut plate, datum O at the bottom corner of the end inside the C-beam: H Ø23 at (19.5,18) for the Ø22 nut body; N four Ø3.3 tap-drill, M4, at (8.2/30.8, 6.7/29.3), i.e. 16 from the H centre — **transfer from the real nut flange**; P two Ø5.5 at (56,8) and (56,28). The gantry plate occupies 31–39 along the plate.
+- Angle: two Ø6 holes per leg, 17 from the outside corner, 6 and 26 along the length; oversize for alignment.
+- Fasteners for both sides: eight M4 × 16, four M5 × 20 with washers and lock nuts, four M5 × 12 with washers.
+- Assembly order: nut plate onto the flange before the screw enters its supports; gantry plate over the flange and nut plate; angle finger-tight; align with the gantry at the fixed end, then tighten.
+- Height 36 must stay below 38 to enter the 40 channel. The 19.5 offset must be measured on the assembled axis before drilling H.
+
+### X carriage plate and Z adapter plate — Rev A
+
+[`x_carriage_and_z_adapter_plate_sheet.pdf`](../mechanical/drawings/x_carriage_and_z_adapter_plate_sheet.pdf), two actual-size pages. Both plates **150 × 150 × 8 aluminium**, viewed from the front, datum O bottom-left.
+
+- X carriage plate: A sixteen Ø3.4 with front-face countersinks to Ø6.5, columns 22/42/108/128, rows 29/49/101/121 (four MGN12H blocks); B four Ø5.5 with countersinks to Ø10.5 at (63/87, 57.5/92.5) for the DSG12H housing (24 × 35, confirm thread on the real part); C four Ø4.2 tap-drill, M5, 10 from each edge.
+- Z adapter plate: F six Ø5.5 countersunk on the **back** face, columns 45/105, rows 15/75/135, M5 × 12 into T-nuts in the two outer back slots of the Z C-beam (60 spacing is a catalogue value); G four Ø5.5, 10 from each edge, M5 × 16 from the front into C.
+- Deviation from the STEP: the model uses cap-head screws in adapter-plate pockets; the sheet uses flush countersunk screws instead. Holes C, F and G are not in the STEP.
+
+### Z carriage plate and T8 nut holder — Rev A
+
+[`z_carriage_plate_and_nut_holder_sheet.pdf`](../mechanical/drawings/z_carriage_plate_and_nut_holder_sheet.pdf), two pages.
+
+- Z carriage plate **150 × 150 × 6 aluminium**, front view: A sixteen Ø3.4 countersunk, columns 35/55/95/115, rows 40/60/90/110; N two Ø4.5 countersunk at (64.5,75) and (85.5,75) for the nut holder. Spindle-clamp holes are **not drawn**: transfer from the owned clamp inside the 90 × 40 zone, at least 4 clear of A and N.
+- T8 nut holder: **30 × 32 from 30 × 10 aluminium flat bar**. H Ø10.5 through, 15 from the side and 21 above the bottom edge; T two Ø3.3 tap-drill, M4, 12 deep, in the bottom edge 4.5 from each side. Nut flange holes are transferred from the real nut (M3).
+- The 21 offset and the roughly 1 clearance to the channel floor are model values; measure the assembled axis first. The Z screw end support (O-06) is still open.
 
 ### X front mounting bridge — Rev B
 
@@ -69,4 +98,4 @@ Three SFU1204 screws serve X and the two Y sides. The fourth listed BK10/BF10 pa
 
 ## 5. Not yet resolved
 
-Y ball-nut bracket and its attachment; all motor mounts using the four owned NEMA 17 brackets where suitable; Z screw-bearing arrangement and adapter attachment; X rail-strip fixing and overhang; actual spindle/clamp dimensions; subsystem bolts, switch positions, cable chains, electronics, full-travel collisions and usable cutter envelope. Previous CAD checks found no static intersections in selected revisions, but that does not prove clearance over motion or under cutting load.
+Dry-fit of the proposed Y ball-nut bracket and CAD update for it; all motor mounts using the four owned NEMA 17 brackets where suitable; Z screw-bearing arrangement; CAD update for the proposed adapter fixing and nut holder; X rail-strip fixing and overhang; actual spindle/clamp dimensions; subsystem bolts, switch positions, cable chains, electronics, full-travel collisions and usable cutter envelope. Previous CAD checks found no static intersections in selected revisions, but that does not prove clearance over motion or under cutting load.
