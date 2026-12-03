@@ -1,143 +1,48 @@
-# 2. System Architecture
+# System architecture
 
-## 2.1 Overall system architecture
+**Updated:** 3 December 2026. **Status:** proposed, not physically verified.
 
-The machine consists of five main subsystems:
+## Mechanical load path
 
-1. Mechanical structure and motion system.
-2. Electrical power and motor-control system.
-3. CNC controller and firmware.
-4. Spindle and cutting system.
-5. Computer vision subsystem.
+```text
+Three 2040 cross-members + two outward-facing C-beams
+  -> two Y units: screw in channel; rails on upper/lower legs
+  -> two vertical Y gantry plates
+  -> X-frame uprights and C-beam gantry
+  -> X carriage
+  -> proposed Z adapter and Z axis
+  -> owned spindle clamp -> 500 W spindle -> cutter
+```
 
-## 2.2 Mechanical architecture
+| Axis | Drive | Guidance | Motors |
+|---|---|---|---:|
+| Y, dual | Two SFU1204 × 500 | Four MGN12 × 400, eight MGN12H blocks | 2 NEMA 17 |
+| X | SFU1204 × 400 | Two MGN12 × 300, four MGN12H blocks | 1 NEMA 17 |
+| Z | T8 × 300, actual lead to confirm | Two MGN12 × 200, four MGN12H blocks | 1 NEMA 17 |
 
-### A. Base frame
+BK10/BF10 locate the SFU screws; Y uses Rev C angle supports beyond the beam ends and a custom nut connection. X uses a proposed front bridge, DSG12H and rail strips. Z needs a verified T8-specific support/nut arrangement. Gantry, motor, adapter and nut fixing details remain open; see the [design register](mechanical-design.md).
 
-The base frame has a nominal footprint of 400 × 300 mm.
+## Electrical and control concept
 
-Its construction consists of:
+```text
+Computer / CAM -> G-code -> MKS DLC32 CNC MAX
+  -> compatible step/direction drivers -> X, Y-left, Y-right, Z motors
+  -> verified homing/limit inputs
+  -> compatible spindle control electronics -> spindle
 
-- Two C-beams along the 400 mm sides.
-- Two 2040 aluminum extrusions along the 300 mm sides.
-- One middle 2040 aluminum extrusion.
-- Eight 8 mm thick L-brackets for structural connections.
+24 V supply -> compatible controller / motor electronics
+48 V supply -> compatible spindle electronics (verify spindle rating)
+Hardware E-stop -> reviewed removal of hazardous actuator power
+```
 
-The base provides the foundation for the machine and supports the linear motion assemblies.
+The inventory includes TMC2209 modules, four NEMA 17 motors, eight limit switches, a fan, drag chains and an emergency-stop button. These entries are not a wiring design. Check exact board revision, driver sockets/current, supply current, motor models and spindle control requirements. A fourth motor output does not automatically imply independent dual-Y auto-squaring support. Decide firmware and homing strategy only after confirming actual capabilities.
 
-### B. Y-axis assembly
+Protective earthing, appropriately sized wiring/fusing, shielding and safe switching must be designed and reviewed. An E-stop must not rely exclusively on firmware; test that it stops hazardous movement/spindle operation and requires deliberate restart.
 
-The Y-axis uses a dual-drive architecture.
+## Software and future vision
 
-Each side consists of:
+Firmware must support verified motion, homing and limits; record the exact version and configuration. Calibrate steps per unit using measured travel. Computer vision/OpenCV remains a future extension for workpiece alignment or inspection after the basic CNC has been validated; it is not present in the current mechanical model.
 
-- One C-beam.
-- Two MGN12 linear rails.
-- Four MGN12H carriage blocks across the two rails.
-- One SFU1204 ball screw positioned inside the C-beam channel.
-- One NEMA17 stepper motor.
+## Document locations
 
-Total Y-axis components:
-
-| Component | Quantity |
-|---|---:|
-| C-beams | 2 |
-| Linear rails | 4 |
-| MGN12H blocks | 8 |
-| SFU1204 ball screws | 2 |
-| Stepper motors | 2 |
-
-The gantry is supported by plates attached to the linear carriage blocks on both sides.
-
-The two motors must operate synchronously to prevent gantry skew. Independent homing and gantry squaring should be investigated.
-
-### C. X-axis assembly
-
-The X-axis spans between the two Y-axis assemblies.
-
-Its proposed configuration:
-
-- One SFU1204 ball screw.
-- Two MGN12 linear rails.
-- Four MGN12H blocks.
-- One NEMA17 stepper motor.
-- Aluminum mounting and carriage plates.
-
-The X-axis moves the Z-axis and spindle assembly across the gantry.
-
-### D. Z-axis assembly
-
-The Z-axis provides vertical movement.
-
-Its proposed configuration:
-
-- One T8 lead screw.
-- Three anti-backlash components, subject to confirmation of their intended use.
-- Linear guidance.
-- One NEMA17 stepper motor.
-- Spindle mounting plate.
-
-### E. Spindle assembly
-
-The machine uses a 500 W spindle with an ER11 collet system.
-
-The spindle assembly must provide sufficient rigidity and secure mounting while minimizing vibration and runout.
-
----
-
-## 2.3 Electrical architecture
-
-The electrical system consists of:
-
-- MKS DLC32 CNC MAX controller.
-- TMC2209 stepper drivers.
-- Four stepper motors.
-- 24 V motor power supply.
-- Compatible spindle power electronics and 48 V supply, subject to the spindle's actual electrical specifications.
-- Eight limit switches.
-- Emergency-stop circuit.
-- Cooling fan.
-- Cable management and grounding.
-
-The emergency stop must provide a hardware means of removing hazardous actuator power. It must not depend exclusively on firmware.
-
----
-
-## 2.4 Control architecture
-
-The proposed control flow:
-
-**Computer / CAM software → G-code → CNC controller → Stepper drivers → Motors → Mechanical axes**
-
-The controller manages:
-
-- X, Y and Z movement.
-- Dual-Y motor synchronization.
-- Homing.
-- Limit switches.
-- Spindle control.
-- Emergency-stop response.
-
-Firmware selection and configuration will be validated against the exact MKS DLC32 CNC MAX board revision.
-
----
-
-## 2.5 Computer vision architecture
-
-Computer vision is planned as an additional subsystem.
-
-Potential functionality:
-
-- Workpiece detection.
-- Workpiece orientation estimation.
-- Coordinate calibration.
-- Automatic alignment assistance.
-- Cutting result inspection.
-
-OpenCV will be evaluated for image processing and camera calibration.
-
-Computer vision integration will follow successful completion of the basic CNC motion and control system.
-
----
-
-**Document status:** Initial engineering draft. Specifications and calculations must be updated as the design develops and components are verified.
+This is the canonical architecture document. The nested architecture file links here to avoid two competing versions. Calculations live in `documentation/calculations/`; validation in `documentation/testing/`; planned wiring in `electrical/`; firmware records in `firmware/`. These future records must not be described as completed.
